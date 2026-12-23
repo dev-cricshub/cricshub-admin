@@ -1,6 +1,6 @@
 "use client";
 
-import { Save, Smartphone } from "lucide-react";
+import { RefreshCw, Save, Smartphone, Zap } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { Button, Card, ErrorBox, Loading, PageHeader } from "@/components/ui";
 import { panel } from "@/lib/api";
@@ -31,6 +31,30 @@ export default function SettingsPage() {
     }
   };
 
+  const setAuto = async (enabled: boolean) => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      setData(await panel.put<Settings>("/settings/auto-force-update", { enabled }));
+      setMsg({ ok: true, text: enabled ? "Auto force update is on. A new Play Store version becomes the minimum by itself." : "Auto force update is off." });
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : "Could not save." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const checkPlay = async () => {
+    setBusy(true);
+    try {
+      setData(await panel.post<Settings>("/settings/play-check", {}));
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : "Could not check." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <>
       <PageHeader title="App settings" subtitle="Changes here apply without a deploy." />
@@ -52,6 +76,27 @@ export default function SettingsPage() {
             {msg && <div className={`rounded-xl border px-4 py-3 text-sm ${msg.ok ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-rose-200 bg-rose-50 text-rose-800"}`}>{msg.text}</div>}
             <Button type="submit" disabled={busy || version === data.minimumVersion}><Save className="h-4 w-4" />Save</Button>
           </form>
+          <div className="space-y-3 border-t border-slate-100 p-5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start gap-3 text-sm text-slate-600">
+                <Zap className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+                <div>
+                  <p className="font-medium text-slate-800">Auto force update</p>
+                  <p>When the Play Store starts serving a newer version, it becomes the minimum version by itself. Checked every 15 minutes.</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked={data.autoForceUpdate} disabled={busy} onClick={() => setAuto(!data.autoForceUpdate)}
+                className={`relative h-6 w-11 shrink-0 rounded-full transition ${data.autoForceUpdate ? "bg-emerald-500" : "bg-slate-300"} disabled:opacity-50`}>
+                <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${data.autoForceUpdate ? "left-[22px]" : "left-0.5"}`} />
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+              <span>On the Play Store now: <b className="tabular-nums text-slate-900">{data.playVersion ?? "not checked yet"}</b></span>
+              {data.playCheckedAt && <span className="text-xs text-slate-400">checked {new Date(data.playCheckedAt).toLocaleTimeString()}</span>}
+              <Button small variant="ghost" disabled={busy} onClick={checkPlay}><RefreshCw className="h-4 w-4" />Check now</Button>
+            </div>
+            {data.playCheckError && <p className="text-xs text-rose-600">{data.playCheckError}</p>}
+          </div>
         </Card>
       )}
     </>
