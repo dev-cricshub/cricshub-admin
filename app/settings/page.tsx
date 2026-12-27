@@ -6,6 +6,9 @@ import { Button, Card, ErrorBox, Loading, PageHeader } from "@/components/ui";
 import { panel } from "@/lib/api";
 import { Settings } from "@/lib/settings";
 import { useLoad } from "@/lib/useLoad";
+import { AiFeaturesCard } from "./AiFeaturesCard";
+import { AiModelCard } from "./AiModelCard";
+import { GrowthCard } from "./GrowthCard";
 
 export default function SettingsPage() {
   const { data, error, loading, reload, setData } = useLoad(() => panel.get<Settings>("/settings"));
@@ -99,6 +102,9 @@ export default function SettingsPage() {
           </div>
         </Card>
       )}
+      {data && <AiModelCard data={data} onChange={setData} />}
+      {data && <AiFeaturesCard data={data} onChange={setData} />}
+      {data && <GrowthCard data={data} onChange={setData} />}
     </>
   );
 }
