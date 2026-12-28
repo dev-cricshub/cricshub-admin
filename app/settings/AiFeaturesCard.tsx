@@ -59,6 +59,10 @@ const INFO: Record<AiFeatureKey, { title: string; text: string }> = {
     title: "Delete match (by its creator)",
     text: "\"Delete match\" in Edit match, for upcoming and live matches outside tournaments. Finished matches can't be deleted. Paid overlays are not refunded; payment records stay.",
   },
+  secureIdProof: {
+    title: "Private ID proof and Aadhaar (auctions)",
+    text: "Player ID photos move to private storage on submit and the organiser gets a link that works for 15 minutes. Answers to a question with \"Aadhaar\" in its label must be a valid 12-digit number and are kept as XXXX-XXXX-1234. Off: photos stay on public links and answers are saved as typed.",
+  },
 };
 
 export function AiFeaturesCard({ data, onChange }: { data: Settings; onChange: (s: Settings) => void }) {
