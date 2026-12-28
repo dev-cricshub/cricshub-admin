@@ -34,4 +34,4 @@ export type AiProvider = "off" | "gemini" | "claude";
 
 export type AiFeatureKey = "assistant" | "voiceScoring" | "voiceScoringAi" | "opponentReports" | "autoDirector"
   | "fairTeams" | "challenges" | "playerCards" | "googleSignIn"
-  | "shareCards" | "highlights" | "hindi" | "matchDelete" | "secureIdProof";
+  | "shareCards" | "highlights" | "hindi" | "matchDelete" | "secureIdProof" | "paymentScreenshot";

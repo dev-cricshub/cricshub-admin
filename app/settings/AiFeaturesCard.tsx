@@ -63,6 +63,10 @@ const INFO: Record<AiFeatureKey, { title: string; text: string }> = {
     title: "Private ID proof and Aadhaar (auctions)",
     text: "Player ID photos move to private storage on submit and the organiser gets a link that works for 15 minutes. Answers to a question with \"Aadhaar\" in its label must be a valid 12-digit number and are kept as XXXX-XXXX-1234. Off: photos stay on public links and answers are saved as typed.",
   },
+  paymentScreenshot: {
+    title: "Payment screenshot (auction registration fee)",
+    text: "On the website's join page the player uploads a screenshot of the UPI payment along with the UTR. It is kept private and the organiser sees it next to the UTR for 15 minutes at a time. The app keeps sending only the UTR.",
+  },
 };
 
 export function AiFeaturesCard({ data, onChange }: { data: Settings; onChange: (s: Settings) => void }) {
